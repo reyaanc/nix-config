@@ -7,7 +7,7 @@ in
   programs.zed-editor = {
     enable = true;
     mutableUserSettings = true;
-    extensions = [ "nix" "toml" "dockerfile" "docker-compose" "helm" "proto" "fish" "lua" "make" "sql" "git-firefly" "typst" "kanagawa-themes" ];
+    extensions = [ "nix" "toml" "dockerfile" "docker-compose" "helm" "proto" "fish" "lua" "make" "sql" "git-firefly" "typst" "kanagawa-themes" "terraform" "just" "env" ];
     userSettings = lib.mapAttrsRecursive (_: v: if lib.isList v then v else lib.mkDefault v) {
       theme = t.name;
       theme_overrides = {
@@ -43,8 +43,17 @@ in
       vim_mode = true;
       vim = {
         use_system_clipboard = "always";
+        use_smartcase_find = true;
+      };
+      which_key = {
+        enabled = true;
       };
       vertical_scroll_margin = 10;
+      relative_line_numbers = "enabled";
+      cursor_blink = false;
+      scrollbar = {
+        show = "never";
+      };
       use_system_path_prompts = false;
       session = {
         trust_all_worktrees = true;
@@ -54,6 +63,7 @@ in
           type = "registry";
         };
       };
+      auto_update = false;
       telemetry = {
         diagnostics = false;
         metrics = false;
@@ -65,6 +75,11 @@ in
       diagnostics = {
         inline = {
           enabled = true;
+        };
+      };
+      git = {
+        inline_blame = {
+          enabled = false;
         };
       };
       file_scan_exclusions = [
@@ -98,6 +113,7 @@ in
         "**/.idea"
       ];
       format_on_save = "off";
+      autosave = "on_focus_change";
       languages = {
         Rust = {
           format_on_save = "on";
@@ -136,5 +152,38 @@ in
         };
       };
     };
+    userKeymaps = [
+      {
+        context = "VimControl && !menu";
+        bindings = {
+          "space f" = "file_finder::Toggle";
+          "space /" = "pane::DeploySearch";
+          "space e" = "project_panel::ToggleFocus";
+          "shift-h" = "pane::ActivatePreviousItem";
+          "shift-l" = "pane::ActivateNextItem";
+        };
+      }
+      {
+        context = "vim_mode == insert";
+        bindings = {
+          "j k" = "vim::NormalBefore";
+        };
+      }
+      {
+        context = "ProjectPanel && not_editing";
+        bindings = {
+          "space e" = "project_panel::ToggleFocus";
+        };
+      }
+      {
+        context = "Dock || Editor && VimControl && !menu";
+        bindings = {
+          "cmd-h" = "workspace::ActivatePaneLeft";
+          "cmd-j" = "workspace::ActivatePaneDown";
+          "cmd-k" = "workspace::ActivatePaneUp";
+          "cmd-l" = "workspace::ActivatePaneRight";
+        };
+      }
+    ];
   };
 }

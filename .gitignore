@@ -1,3 +1,5 @@
 result
 .DS_Store
 __pycache__/
+config/openlogi/*
+!config/openlogi/config.toml
