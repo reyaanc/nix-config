@@ -26,4 +26,5 @@ A denied command is a decision, not an obstacle. Don't rephrase it, wrap it in a
 - Repos with `flake.nix` and `.envrc` get their toolchain from direnv. A missing tool usually means the dev shell isn't loaded; use `nix develop -c <cmd>`.
 - Never install tools globally (`brew install`, `pip install --user`, `npm -g`, `cargo install`). Tell me what's missing and I'll add it to nix.
 - Long-running servers and watchers go in the background, never the foreground.
+- Worktrees live in `~/Worktrees/<repo>/<branch with / replaced by ->`, never inside the repo. Prefer EnterWorktree, whose hook already puts them there. When creating one by hand inside Herdr (`HERDR_ENV` is set), use `herdr worktree create --cwd <repo> --branch <branch> --path <path>` so it opens as a Herdr workspace; otherwise `git worktree add`.
 - A sandbox denial on a path or host is information. Say what was blocked instead of hunting for another route to it.

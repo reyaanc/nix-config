@@ -30,6 +30,7 @@
         home-manager.darwinModules.home-manager
       ];
       home-manager.users.reyaan.imports = home ++ [ ./home/darwin ];
+      system.configurationRevision = self.rev or self.dirtyRev or null;
     };
 
     darwinConfigurations.personal = nix-darwin.lib.darwinSystem {
@@ -49,6 +50,7 @@
             imports = home ++ [ ./home/linux ];
             rebuild.host = "linux";
           };
+          system.configurationRevision = self.rev or self.dirtyRev or null;
         }
       ];
     };

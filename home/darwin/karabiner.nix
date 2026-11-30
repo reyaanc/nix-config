@@ -31,6 +31,12 @@ in
           name = "Default";
           selected = true;
           virtual_hid_keyboard.keyboard_type_v2 = "ansi";
+          devices = [
+            {
+              identifiers = { vendor_id = 1133; product_id = 45915; is_keyboard = true; is_pointing_device = true; };
+              ignore = false;
+            }
+          ];
           complex_modifications.rules = [
             {
               description = "Command is Super";

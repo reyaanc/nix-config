@@ -10,6 +10,11 @@ let
       in
       lib.fixedWidthString 2 "0" (lib.toLower (lib.toHexString ((x * (100 - p) + y * p) / 100)))
     ) [ 0 2 4 ];
+  worktree = pkgs.writeShellApplication {
+    name = "claude-worktree";
+    runtimeInputs = with pkgs; [ git jq ];
+    text = builtins.readFile ../../config/claude/hooks/worktree.sh;
+  };
 in
 {
   programs.claude-code = {
@@ -343,6 +348,28 @@ in
                 type = "command";
                 command = "bash '${config.home.homeDirectory}/.claude/hooks/herdr-agent-state.sh' session";
                 timeout = 10;
+              }
+            ];
+          }
+        ];
+        WorktreeCreate = [
+          {
+            hooks = [
+              {
+                type = "command";
+                command = "${lib.getExe worktree} create";
+                timeout = 120;
+              }
+            ];
+          }
+        ];
+        WorktreeRemove = [
+          {
+            hooks = [
+              {
+                type = "command";
+                command = "${lib.getExe worktree} remove";
+                timeout = 60;
               }
             ];
           }
