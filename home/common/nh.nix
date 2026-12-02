@@ -32,15 +32,12 @@ in
       if set -l deployed (${if pkgs.stdenv.hostPlatform.isDarwin then "darwin-version" else "nixos-version"} --configuration-revision 2>/dev/null)
           and set -l ahead (git -C ${checkout} rev-list --count (string replace -- -dirty "" $deployed)..HEAD 2>/dev/null)
           and test $ahead -gt 0
+        set -l commits commits
+        test $ahead -eq 1; and set commits commit
         set_color $theme_yellow
-        echo -n 
-        set_color -b $theme_yellow $theme_bgDark
-        echo -n " nix-config +$ahead"
-        set_color normal
-        set_color $theme_yellow
-        echo -n 
+        echo -n "nix-config has $ahead $commits that aren't applied yet"
         set_color $theme_comment
-        echo " run rebuild"
+        echo " · run rebuild to apply"
         set_color normal
       end
     '';
