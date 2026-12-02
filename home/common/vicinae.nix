@@ -1,4 +1,10 @@
-{ config, lib, pkgs, dotfile, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  dotfile,
+  ...
+}:
 let
   t = config.theme;
   c = t.colors;
@@ -7,30 +13,33 @@ in
   xdg.configFile = {
     "vicinae/settings.json".source = dotfile "vicinae/settings.json";
 
-    "vicinae/home-manager.json".text = builtins.toJSON ({
-      theme = {
-        dark.name = "theme";
-        light.name = "theme";
-      };
-      font.normal.family = t.font.family;
-      keybinding = "vim";
-      pop_to_root_on_close = true;
-      close_on_focus_loss = true;
-      favicon_service = "twenty";
-      telemetry.system_info = false;
-      tray.enabled = false;
-      launcher_window = {
-        opacity = 0.85;
-        material = "blur";
-      };
-      favorites = [ "clipboard:history" ];
-    } // lib.optionalAttrs pkgs.stdenv.hostPlatform.isDarwin {
-      global_shortcuts.toggle = "cmd+super+alt+space";
-      providers = {
-        clipboard.entrypoints.history.shortcut = "cmd+super+alt+v";
-        core.entrypoints.search-emojis.shortcut = "cmd+super+alt+.";
-      };
-    });
+    "vicinae/home-manager.json".text = builtins.toJSON (
+      {
+        theme = {
+          dark.name = "theme";
+          light.name = "theme";
+        };
+        font.normal.family = t.font.family;
+        keybinding = "vim";
+        pop_to_root_on_close = true;
+        close_on_focus_loss = true;
+        favicon_service = "twenty";
+        telemetry.system_info = false;
+        tray.enabled = false;
+        launcher_window = {
+          opacity = 0.85;
+          material = "blur";
+        };
+        favorites = [ "clipboard:history" ];
+      }
+      // lib.optionalAttrs pkgs.stdenv.hostPlatform.isDarwin {
+        global_shortcuts.toggle = "cmd+super+alt+space";
+        providers = {
+          clipboard.entrypoints.history.shortcut = "cmd+super+alt+v";
+          core.entrypoints.search-emojis.shortcut = "cmd+super+alt+.";
+        };
+      }
+    );
   };
 
   xdg.dataFile."vicinae/themes/theme.toml".source = (pkgs.formats.toml { }).generate "vicinae-theme" {

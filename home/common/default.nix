@@ -26,6 +26,7 @@
 
   home.sessionPath = [ "${config.home.homeDirectory}/.local/bin" ];
 
-  _module.args.dotfile = path:
+  _module.args.dotfile =
+    path:
     config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/Personal/nix-config/config/${path}";
 }

@@ -1,8 +1,14 @@
 {
   nix = {
     settings = {
-      experimental-features = [ "nix-command" "flakes" ];
-      trusted-users = [ "root" "reyaan" ];
+      experimental-features = [
+        "nix-command"
+        "flakes"
+      ];
+      trusted-users = [
+        "root"
+        "reyaan"
+      ];
       max-jobs = "auto";
     };
     gc = {

@@ -30,7 +30,10 @@ in
 
         Separator1 null
 
-      '' + lib.concatStrings (lib.mapAttrsToList (name: path: "${name} \"${path}\"\n") config.marta.favorites);
+      ''
+      + lib.concatStrings (
+        lib.mapAttrsToList (name: path: "${name} \"${path}\"\n") config.marta.favorites
+      );
     };
 
     targets.darwin.defaults.NSGlobalDomain.NSFileViewer = "org.yanex.marta";

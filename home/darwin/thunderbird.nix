@@ -1,4 +1,10 @@
-{ config, lib, pkgs, dotfile, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  dotfile,
+  ...
+}:
 let
   theme = pkgs.writeText "theme.css" config.theme.css;
 in

@@ -1,4 +1,9 @@
-{ config, lib, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 let
   t = config.theme;
   c = t.colors;
@@ -57,7 +62,8 @@ in
     };
 
     "herdr/ghostty-theme".text =
-      lib.concatImapStrings (i: color: "palette = ${toString (i - 1)}=#${color}\n") t.ansi + ''
+      lib.concatImapStrings (i: color: "palette = ${toString (i - 1)}=#${color}\n") t.ansi
+      + ''
         background = ${hex "bg"}
         foreground = ${hex "fg"}
         cursor-color = #${builtins.elemAt t.ansi 7}

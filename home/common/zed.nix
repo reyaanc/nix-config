@@ -7,7 +7,24 @@ in
   programs.zed-editor = {
     enable = true;
     mutableUserSettings = true;
-    extensions = [ "nix" "toml" "dockerfile" "docker-compose" "helm" "proto" "fish" "lua" "make" "sql" "git-firefly" "typst" "kanagawa-themes" "opentofu" "just" "env" ];
+    extensions = [
+      "nix"
+      "toml"
+      "dockerfile"
+      "docker-compose"
+      "helm"
+      "proto"
+      "fish"
+      "lua"
+      "make"
+      "sql"
+      "git-firefly"
+      "typst"
+      "kanagawa-themes"
+      "opentofu"
+      "just"
+      "env"
+    ];
     userSettings = lib.mapAttrsRecursive (_: v: if lib.isList v then v else lib.mkDefault v) {
       theme = t.name;
       theme_overrides = {
@@ -124,11 +141,21 @@ in
           format_on_save = "on";
         };
         Nix = {
-          language_servers = [ "nixd" "!nil" "..." ];
+          language_servers = [
+            "nixd"
+            "!nil"
+            "..."
+          ];
         };
         Python = {
           format_on_save = "on";
-          language_servers = [ "basedpyright" "ruff" "!pyright" "!pylsp" "..." ];
+          language_servers = [
+            "basedpyright"
+            "ruff"
+            "!pyright"
+            "!pylsp"
+            "..."
+          ];
           formatter = [
             {
               code_action = "source.organizeImports.ruff";

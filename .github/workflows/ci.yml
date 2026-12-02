@@ -18,6 +18,7 @@ jobs:
       - uses: cachix/install-nix-action@v31
       - run: nix run nixpkgs#statix -- check .
       - run: nix run nixpkgs#deadnix -- --fail .
+      - run: nix run nixpkgs#nixfmt -- --check $(git ls-files '*.nix')
 
   darwin:
     runs-on: ubuntu-latest

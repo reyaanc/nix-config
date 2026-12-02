@@ -1,9 +1,16 @@
-{ config, lib, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 let
   cfg = config.rebuild;
   checkout = "${config.home.homeDirectory}/Personal/nix-config";
   nh = if pkgs.stdenv.hostPlatform.isDarwin then "nh darwin" else "nh os";
-  overrides = lib.concatStrings (lib.mapAttrsToList (input: path: " --override-input ${input} ${path}") cfg.overrides);
+  overrides = lib.concatStrings (
+    lib.mapAttrsToList (input: path: " --override-input ${input} ${path}") cfg.overrides
+  );
 in
 {
   options.rebuild = {
@@ -29,7 +36,9 @@ in
     };
 
     programs.fish.interactiveShellInit = lib.mkAfter ''
-      if set -l deployed (${if pkgs.stdenv.hostPlatform.isDarwin then "darwin-version" else "nixos-version"} --configuration-revision 2>/dev/null)
+      if set -l deployed (${
+        if pkgs.stdenv.hostPlatform.isDarwin then "darwin-version" else "nixos-version"
+      } --configuration-revision 2>/dev/null)
           and set -l ahead (git -C ${checkout} rev-list --count (string replace -- -dirty "" $deployed)..HEAD 2>/dev/null)
           and test $ahead -gt 0
         set -l commits commits
@@ -47,16 +56,23 @@ in
         exec ${nh} switch ${cfg.flake} -H ${cfg.host} "$@" --${overrides}
       '')
       (pkgs.writeShellScriptBin "rollback" (
-        if pkgs.stdenv.hostPlatform.isDarwin then "exec sudo darwin-rebuild --rollback" else "exec sudo nixos-rebuild switch --rollback"
+        if pkgs.stdenv.hostPlatform.isDarwin then
+          "exec sudo darwin-rebuild --rollback"
+        else
+          "exec sudo nixos-rebuild switch --rollback"
       ))
-      (pkgs.writeShellScriptBin "update" (''
-        set -e
-        git -C ${checkout} pull --ff-only
-      '' + lib.optionalString (cfg.updateInputs != [ ]) ''
-        nix flake update ${lib.concatStringsSep " " cfg.updateInputs} --flake ${cfg.flake}
-      '' + ''
-        exec rebuild "$@"
-      ''))
+      (pkgs.writeShellScriptBin "update" (
+        ''
+          set -e
+          git -C ${checkout} pull --ff-only
+        ''
+        + lib.optionalString (cfg.updateInputs != [ ]) ''
+          nix flake update ${lib.concatStringsSep " " cfg.updateInputs} --flake ${cfg.flake}
+        ''
+        + ''
+          exec rebuild "$@"
+        ''
+      ))
     ];
   };
 }

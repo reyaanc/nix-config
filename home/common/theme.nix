@@ -14,7 +14,11 @@
       default = ''
         :root {
           --theme-font: "${config.theme.font.family}";
-        '' + lib.concatStrings (lib.mapAttrsToList (name: hex: "  --theme-${name}: #${hex};\n") config.theme.colors) + "}\n";
+      ''
+      + lib.concatStrings (
+        lib.mapAttrsToList (name: hex: "  --theme-${name}: #${hex};\n") config.theme.colors
+      )
+      + "}\n";
     };
   };
 
@@ -44,8 +48,22 @@
       pink = "a292a3";
     };
     ansi = with config.theme.colors; [
-      bgDark red green yellow blue pink aqua "c8c093"
-      fgDim "e46876" "87a987" "e6c384" "7fb4ca" "938aa9" "7aa89f" fg
+      bgDark
+      red
+      green
+      yellow
+      blue
+      pink
+      aqua
+      "c8c093"
+      fgDim
+      "e46876"
+      "87a987"
+      "e6c384"
+      "7fb4ca"
+      "938aa9"
+      "7aa89f"
+      fg
     ];
   };
 }

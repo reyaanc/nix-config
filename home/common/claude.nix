@@ -1,18 +1,35 @@
-{ config, lib, pkgs, dotfile, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  dotfile,
+  ...
+}:
 let
   t = config.theme;
   c = t.colors;
-  mix = a: b: p:
-    lib.concatMapStrings (i:
-      let
-        x = lib.fromHexString (builtins.substring i 2 a);
-        y = lib.fromHexString (builtins.substring i 2 b);
-      in
-      lib.fixedWidthString 2 "0" (lib.toLower (lib.toHexString ((x * (100 - p) + y * p) / 100)))
-    ) [ 0 2 4 ];
+  mix =
+    a: b: p:
+    lib.concatMapStrings
+      (
+        i:
+        let
+          x = lib.fromHexString (builtins.substring i 2 a);
+          y = lib.fromHexString (builtins.substring i 2 b);
+        in
+        lib.fixedWidthString 2 "0" (lib.toLower (lib.toHexString ((x * (100 - p) + y * p) / 100)))
+      )
+      [
+        0
+        2
+        4
+      ];
   worktree = pkgs.writeShellApplication {
     name = "claude-worktree";
-    runtimeInputs = with pkgs; [ git jq ];
+    runtimeInputs = with pkgs; [
+      git
+      jq
+    ];
     text = builtins.readFile ../../config/claude/hooks/worktree.sh;
   };
 in
