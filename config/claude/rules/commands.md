@@ -10,7 +10,7 @@ Never run a command that applies changes to shared or remote state, even when it
 - `aws` commands that create, update, delete, put, invoke, or upload anything
 - `docker push`, `npm publish`, `cargo publish`, `uv publish`, `helm push`
 - `gh pr create/merge/close/comment/review`, `gh issue create/comment`, `gh release`, `gh workflow run`, `gh secret`/`variable`/`gist` writes, `gh api` writes
-- `darwin-rebuild`, `nixos-rebuild`, `home-manager` or `nh` `switch`, `nixos-rebuild boot/test`, `darwin-rebuild activate`, `result/activate`
+- `darwin-rebuild`, `nixos-rebuild`, `home-manager` or `nh` `switch`, `nixos-rebuild boot/test`, `darwin-rebuild activate`, `result/activate`, and the `rebuild`, `update` and `rollback` wrappers
 - Deploy scripts and `make`/`npm`/`just` targets that deploy, release, or migrate a real database
 
 Do the read-only half instead and hand me the rest: `terraform plan`, `kubectl diff`, `helm template`, `aws ... describe/list`, `nix build`. End with the exact command for me to run.

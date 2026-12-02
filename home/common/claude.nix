@@ -391,6 +391,13 @@ in
         enabled = true;
         autoAllowBashIfSandboxed = true;
         allowUnsandboxedCommands = true;
+        excludedCommands = [
+          "nix eval *"
+          "nix search *"
+          "nix flake show *"
+          "nix flake metadata *"
+          "gh *"
+        ];
         network = {
           allowedDomains = [
             "github.com"
