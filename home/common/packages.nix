@@ -12,7 +12,10 @@
     librsvg
     mutagen
     neovim
+    nixd
+    nixfmt
     nodejs
+    opentofu
     poppler-utils
     resvg
     ripgrep

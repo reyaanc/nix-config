@@ -7,7 +7,7 @@ in
   programs.zed-editor = {
     enable = true;
     mutableUserSettings = true;
-    extensions = [ "nix" "toml" "dockerfile" "docker-compose" "helm" "proto" "fish" "lua" "make" "sql" "git-firefly" "typst" "kanagawa-themes" "terraform" "just" "env" ];
+    extensions = [ "nix" "toml" "dockerfile" "docker-compose" "helm" "proto" "fish" "lua" "make" "sql" "git-firefly" "typst" "kanagawa-themes" "opentofu" "just" "env" ];
     userSettings = lib.mapAttrsRecursive (_: v: if lib.isList v then v else lib.mkDefault v) {
       theme = t.name;
       theme_overrides = {
@@ -71,6 +71,7 @@ in
       load_direnv = "direct";
       inlay_hints = {
         enabled = true;
+        show_type_hints = false;
       };
       diagnostics = {
         inline = {
@@ -114,11 +115,19 @@ in
       ];
       format_on_save = "off";
       autosave = "on_focus_change";
+      file_types = {
+        OpenTofu = [ "tf" ];
+        "OpenTofu Vars" = [ "tfvars" ];
+      };
       languages = {
         Rust = {
           format_on_save = "on";
         };
+        Nix = {
+          language_servers = [ "nixd" "!nil" "..." ];
+        };
         Python = {
+          format_on_save = "on";
           language_servers = [ "basedpyright" "ruff" "!pyright" "!pylsp" "..." ];
           formatter = [
             {
