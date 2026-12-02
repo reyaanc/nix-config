@@ -150,9 +150,11 @@ in
         Python = {
           format_on_save = "on";
           language_servers = [
-            "basedpyright"
+            "ty"
             "ruff"
+            "!basedpyright"
             "!pyright"
+            "!pyrefly"
             "!pylsp"
             "..."
           ];
@@ -176,13 +178,6 @@ in
           initialization_options = {
             check = {
               command = "clippy";
-            };
-          };
-        };
-        basedpyright = {
-          settings = {
-            "basedpyright.analysis" = {
-              typeCheckingMode = "standard";
             };
           };
         };
