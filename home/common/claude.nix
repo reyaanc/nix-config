@@ -2,12 +2,18 @@
   config,
   lib,
   pkgs,
-  dotfile,
   ...
 }:
 let
   t = config.theme;
   c = t.colors;
+  rgb =
+    hex:
+    lib.concatMapStringsSep ";" (i: toString (lib.fromHexString (builtins.substring i 2 hex))) [
+      0
+      2
+      4
+    ];
   mix =
     a: b: p:
     lib.concatMapStrings
@@ -79,6 +85,8 @@ in
           "Bash(uv run ruff:*)"
           "Bash(uv run pyright:*)"
           "Bash(uv run basedpyright:*)"
+          "Bash(uv run ty:*)"
+          "Bash(uvx ty:*)"
           "Bash(uvx ruff:*)"
           "Bash(pytest:*)"
           "Bash(ruff:*)"
@@ -103,6 +111,8 @@ in
           "Bash(nix search:*)"
           "Bash(nix log:*)"
           "Bash(statix:*)"
+          "Bash(deadnix:*)"
+          "Bash(nixfmt:*)"
           "Bash(gh pr view:*)"
           "Bash(gh pr list:*)"
           "Bash(gh pr diff:*)"
@@ -126,6 +136,10 @@ in
           "Bash(terraform validate:*)"
           "Bash(terraform plan:*)"
           "Bash(terraform show:*)"
+          "Bash(tofu fmt:*)"
+          "Bash(tofu validate:*)"
+          "Bash(tofu plan:*)"
+          "Bash(tofu show:*)"
           "Bash(aws sts get-caller-identity:*)"
           "Bash(aws s3 ls:*)"
         ];
@@ -400,9 +414,15 @@ in
         "swift-lsp@claude-plugins-official" = true;
         "clangd-lsp@claude-plugins-official" = true;
         "rust-analyzer-lsp@claude-plugins-official" = true;
-        "pyright-lsp@claude-plugins-official" = true;
+        "astral@astral-sh" = true;
         "typescript-lsp@claude-plugins-official" = true;
         "context7@claude-plugins-official" = true;
+      };
+      extraKnownMarketplaces = {
+        astral-sh.source = {
+          source = "github";
+          repo = "astral-sh/claude-code-plugins";
+        };
       };
       sandbox = {
         enabled = true;
@@ -462,8 +482,8 @@ in
       autoMode = {
         allow = [
           "$defaults"
-          "Read-only inspection of cloud and cluster state: aws describe/list/get, kubectl get/describe/logs/diff, helm template, terraform plan"
-          "Building, linting and testing locally: nix build/eval, cargo check/clippy/test, uv sync/lock/add, uv run pytest/ruff/pyright or a repo script, npm test, make test/lint/check/build"
+          "Read-only inspection of cloud and cluster state: aws describe/list/get, kubectl get/describe/logs/diff, helm template, terraform or tofu plan"
+          "Building, linting and testing locally: nix build/eval, nixfmt, statix, deadnix, cargo check/clippy/test, uv sync/lock/add, uv run pytest/ruff/ty/pyright or a repo script, npm test, make test/lint/check/build"
         ];
         soft_deny = [
           "$defaults"
@@ -482,13 +502,22 @@ in
   };
 
   home.packages = with pkgs; [
-    pyright
     rust-analyzer
     typescript-language-server
   ];
 
   home.file = {
-    ".claude/statusline.sh".source = dotfile "claude/statusline.sh";
+    ".claude/statusline.sh".text = ''
+      #!/usr/bin/env bash
+      FG=$'\033[1;38;2;${rgb c.fg}m'
+      DIM=$'\033[38;2;${rgb c.comment}m'
+      BLUE=$'\033[38;2;${rgb c.blue}m'
+      PURPLE=$'\033[38;2;${rgb c.pink}m'
+      CYAN=$'\033[38;2;${rgb c.aqua}m'
+      YELLOW=$'\033[38;2;${rgb c.yellow}m'
+      RED=$'\033[38;2;${rgb c.red}m'
+    ''
+    + builtins.readFile ../../config/claude/statusline.sh;
     ".claude/themes/theme.json".text = builtins.toJSON {
       inherit (t) name;
       base = "dark";
