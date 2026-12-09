@@ -82,7 +82,8 @@ function fish_prompt
 
     set -l clock "  "(date +%H:%M)" "
     set -l git
-    for step in clock dir branch done
+    for step in clock dir branch git shorten done
+        set git
         test -n "$branch"; and set git "  $branch $stash"
         test (math (string length --visible -- "$shown$git$clock$duration") + 26) -le $COLUMNS; and break
         switch $step
@@ -92,6 +93,11 @@ function fish_prompt
                 set shown (path basename -- $PWD)
             case branch
                 set branch (string shorten -m 16 -- $branch)
+            case git
+                set branch
+            case shorten
+                set -l room (math $COLUMNS - 26 - (string length --visible -- "$clock$duration"))
+                set shown (string shorten -m (math "max(1, $room)") -- $shown)
         end
     end
 

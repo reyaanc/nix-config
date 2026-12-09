@@ -113,7 +113,7 @@ in
                     to = [ { shell_command = command; } ];
                   })
                   {
-                    w = "/Applications/Firefox.app/Contents/MacOS/firefox --new-window";
+                    w = "open -na Firefox --args --new-window";
                     e = "/Applications/Marta.app/Contents/Resources/Launcher ~";
                     c = "/Applications/Zed.app/Contents/MacOS/cli -n";
                   };
