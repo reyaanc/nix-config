@@ -33,7 +33,7 @@ in
         favorites = [ "clipboard:history" ];
       }
       // lib.optionalAttrs pkgs.stdenv.hostPlatform.isDarwin {
-        global_shortcuts.toggle = "cmd+super+alt+space";
+        global_shortcuts.toggle = "cmd+space";
         providers = {
           clipboard.entrypoints.history.shortcut = "cmd+super+alt+v";
           core.entrypoints.search-emojis.shortcut = "cmd+super+alt+.";

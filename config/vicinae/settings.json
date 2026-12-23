@@ -12,8 +12,5 @@
    "$schema": "https://vicinae.com/schemas/config.json",
    "imports": [
       "home-manager.json"
-   ],
-   "global_shortcuts": {
-      "toggle": "super+control+alt+SPACE"
-   }
+   ]
 }

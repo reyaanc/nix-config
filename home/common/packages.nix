@@ -1,7 +1,6 @@
 { pkgs, ... }:
 {
   home.packages = with pkgs; [
-    awscli2
     docker-client
     fd
     ffmpeg-full
@@ -15,7 +14,6 @@
     nixd
     nixfmt
     nodejs
-    opentofu
     poppler-utils
     resvg
     ripgrep

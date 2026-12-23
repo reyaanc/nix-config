@@ -9,11 +9,9 @@
     ./omniwm.nix
     ./karabiner.nix
     ./vicinae.nix
-    ./wallpaper.nix
     ./herdr.nix
     ./openlogi.nix
     ./firefox.nix
-    ./thunderbird.nix
     ./marta.nix
     ./folders.nix
   ];

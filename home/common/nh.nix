@@ -6,7 +6,7 @@
 }:
 let
   cfg = config.rebuild;
-  checkout = "${config.home.homeDirectory}/Personal/nix-config";
+  inherit (cfg) checkout;
   nh = if pkgs.stdenv.hostPlatform.isDarwin then "nh darwin" else "nh os";
   overrides = lib.concatStrings (
     lib.mapAttrsToList (input: path: " --override-input ${input} ${path}") cfg.overrides
@@ -14,9 +14,14 @@ let
 in
 {
   options.rebuild = {
+    checkout = lib.mkOption {
+      type = lib.types.str;
+      default = "${config.home.homeDirectory}/Personal/nix-config";
+      description = "Local clone of nix-config that dotfiles link into and update pulls.";
+    };
     flake = lib.mkOption {
       type = lib.types.str;
-      default = checkout;
+      default = cfg.checkout;
     };
     host = lib.mkOption { type = lib.types.str; };
     overrides = lib.mkOption {

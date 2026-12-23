@@ -20,7 +20,7 @@ in
 
     zoxide.directories = [
       "${home}/Personal"
-      "${home}/Personal/nix-config"
+      config.rebuild.checkout
       "${home}/Worktrees"
     ];
 

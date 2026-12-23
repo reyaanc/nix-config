@@ -1,5 +1,7 @@
 { lib, pkgs, ... }:
 {
+  imports = [ ./defaults-users.nix ];
+
   environment.shells = [ pkgs.fish ];
 
   users.users.reyaan.home = "/Users/reyaan";
@@ -193,16 +195,11 @@
       "claude-code@latest"
       "firefox"
       "ghostty"
-      "google-chrome"
       "penso/tap/herdr-gpui"
       "karabiner-elements"
       "marta"
       "openlogi"
-      "orcaslicer"
-      "postman"
-      "slack"
       "tailscale-app"
-      "thunderbird"
       "todoist-app"
       "vicinae"
       "zed"
@@ -210,8 +207,6 @@
 
     masApps = {
       Amphetamine = 937984704;
-      Plash = 1494023538;
-      WireGuard = 1451685025;
     };
   };
 }

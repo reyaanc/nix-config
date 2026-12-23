@@ -16,7 +16,6 @@
     ./btop.nix
     ./lazygit.nix
     ./lazydocker.nix
-    ./spicetify.nix
     ./vicinae.nix
     ./claude.nix
     ./nh.nix
@@ -27,6 +26,5 @@
   home.sessionPath = [ "${config.home.homeDirectory}/.local/bin" ];
 
   _module.args.dotfile =
-    path:
-    config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/Personal/nix-config/config/${path}";
+    path: config.lib.file.mkOutOfStoreSymlink "${config.rebuild.checkout}/config/${path}";
 }

@@ -24,26 +24,43 @@
       spicetify-nix,
       ...
     }:
-    let
-      home = [
-        ./home/common
-        spicetify-nix.homeManagerModules.default
-      ];
-    in
     {
-      darwinModules.default = {
-        imports = [
-          ./hosts/common.nix
-          ./hosts/darwin/common.nix
-          home-manager.darwinModules.home-manager
+      # Shared by every user on every machine; personal is opted into per user so work-only users stay clean
+      homeModules = {
+        default = ./home/common;
+        darwin = ./home/darwin;
+        linux = ./home/linux;
+        personal.imports = [
+          ./home/personal
+          spicetify-nix.homeManagerModules.default
         ];
-        home-manager.users.reyaan.imports = home ++ [ ./home/darwin ];
-        system.configurationRevision = self.rev or self.dirtyRev or null;
+      };
+
+      darwinModules = {
+        default = {
+          imports = [
+            ./hosts/common.nix
+            ./hosts/darwin/common.nix
+            home-manager.darwinModules.home-manager
+          ];
+          home-manager.users.reyaan.imports = with self.homeModules; [
+            default
+            darwin
+          ];
+          system.configurationRevision = self.rev or self.dirtyRev or null;
+        };
+
+        # Personal apps, plus personal home config for reyaan; extra users opt in through homeModules.personal
+        personal = {
+          imports = [ ./hosts/darwin/personal/apps.nix ];
+          home-manager.users.reyaan.imports = [ self.homeModules.personal ];
+        };
       };
 
       darwinConfigurations.personal = nix-darwin.lib.darwinSystem {
         modules = [
           self.darwinModules.default
+          self.darwinModules.personal
           ./hosts/darwin/personal
           { home-manager.users.reyaan.rebuild.host = "personal"; }
         ];
@@ -55,7 +72,11 @@
           home-manager.nixosModules.home-manager
           {
             home-manager.users.reyaan = {
-              imports = home ++ [ ./home/linux ];
+              imports = with self.homeModules; [
+                default
+                linux
+                personal
+              ];
               rebuild.host = "linux";
             };
             system.configurationRevision = self.rev or self.dirtyRev or null;
